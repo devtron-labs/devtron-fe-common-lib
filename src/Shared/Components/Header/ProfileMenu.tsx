@@ -17,9 +17,11 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 
-import { getAlphabetIcon } from '@Common/Helper'
+import { TOKEN_COOKIE_NAME } from '@Common/Constants'
+import { copyToClipboard, getAlphabetIcon, getCookie } from '@Common/Helper'
 import { clearCookieOnLogout } from '@Shared/Helpers'
 import { useMainContext } from '@Shared/Providers'
+import { ToastManager, ToastVariantType } from '@Shared/Services'
 import { ROUTER_URLS } from '@PagesDevtron2.0/index'
 
 import { Icon } from '../Icon'
@@ -54,6 +56,22 @@ export const ProfileMenu = ({ user, onClick }: ProfileMenuProps) => {
     )
 
     // HANDLERS
+    const handleCopyToken = async () => {
+        try {
+            const token = getCookie(TOKEN_COOKIE_NAME)
+            await copyToClipboard(token)
+
+            ToastManager.showToast({
+                variant: ToastVariantType.success,
+                description: 'Token copied to clipboard',
+            })
+
+            closePopover()
+        } catch {
+            // noop
+        }
+    }
+
     const onLogout = () => {
         closePopover()
         clearCookieOnLogout()
@@ -77,11 +95,22 @@ export const ProfileMenu = ({ user, onClick }: ProfileMenuProps) => {
                         {getAlphabetIcon(user, 'dc__no-shrink m-0-imp fs-16 icon-dim-36')}
                     </div>
                 </div>
-                <div className="px-4 py-2 border__secondary-translucent--top border__secondary-translucent--bottom">
+                <div className="px-4 py-2 border__secondary-translucent--top">
+                    <button
+                        type="button"
+                        data-testid="copy-token-button"
+                        className="dc__transparent w-100 flex left dc__gap-8 px-8 py-6 br-4 dc__tab-focus dc__hover-n50"
+                        onClick={handleCopyToken}
+                    >
+                        <Icon name="ic-key" color="N700" />
+                        <span className="flex-grow-1 fs-13 lh-1-5 fw-4 cn-9 dc__text-justify">Copy my API token</span>
+                    </button>
+                </div>
+                <div className="px-4 py-2 border__secondary-translucent--top">
                     <ThemeSwitcher onClick={closePopover} />
                     {viewIsPipelineRBACConfiguredNode}
                 </div>
-                <div className="p-4">
+                <div className="px-4 py-2 border__secondary-translucent--top">
                     <Link
                         to={ROUTER_URLS.LOGIN.ROOT}
                         className="flex dc__gap-8 px-8 py-6 br-4 dc__hover-r50"
