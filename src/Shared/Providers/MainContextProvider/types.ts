@@ -25,6 +25,20 @@ import {
     ToastManager,
 } from '../..'
 import { ServerInfo } from '../../Components/Header/types'
+import type { IconName } from '../../Components/Icon'
+
+export interface ProfileMenuLinkType {
+    /**
+     * Unique id, also used for the data-testid
+     */
+    id: string
+    label: string
+    /**
+     * Route inside the dashboard
+     */
+    to: string
+    icon: IconName
+}
 
 export interface ReloadVersionConfigTypes {
     bgUpdated: boolean
@@ -182,6 +196,10 @@ type CommonMainContextProps = {
     isManifestScanningEnabled: boolean
     canOnlyViewPermittedEnvOrgLevel: boolean
     viewIsPipelineRBACConfiguredNode: ReactNode
+    /**
+     * Links shown in the profile menu, above Theme. Each link closes the menu when clicked.
+     */
+    profileMenuLinks?: ProfileMenuLinkType[]
     handleOpenLicenseInfoDialog: (
         initialDialogType?: LicenseInfoDialogType.ABOUT | LicenseInfoDialogType.LICENSE,
     ) => void
