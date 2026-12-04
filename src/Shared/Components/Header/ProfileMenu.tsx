@@ -31,7 +31,7 @@ import { ProfileMenuProps } from './types'
 
 export const ProfileMenu = ({ user, onClick }: ProfileMenuProps) => {
     // HOOKS
-    const { viewIsPipelineRBACConfiguredNode } = useMainContext()
+    const { viewIsPipelineRBACConfiguredNode, profileMenuLinks } = useMainContext()
 
     const { open, overlayProps, popoverProps, triggerProps, scrollableRef, closePopover } = usePopover({
         id: 'profile-menu',
@@ -107,6 +107,18 @@ export const ProfileMenu = ({ user, onClick }: ProfileMenuProps) => {
                     </button>
                 </div>
                 <div className="px-4 py-2 border__secondary-translucent--top">
+                    {profileMenuLinks?.map(({ id, label, to, icon }) => (
+                        <Link
+                            key={id}
+                            to={to}
+                            data-testid={`profile-menu-link-${id}`}
+                            className="flex dc__gap-8 px-8 py-6 br-4 dc__tab-focus dc__hover-n50"
+                            onClick={closePopover}
+                        >
+                            <span className="flex-grow-1 fs-13 lh-1-5 fw-4 cn-9">{label}</span>
+                            <Icon name={icon} color="N700" />
+                        </Link>
+                    ))}
                     <ThemeSwitcher onClick={closePopover} />
                     {viewIsPipelineRBACConfiguredNode}
                 </div>
