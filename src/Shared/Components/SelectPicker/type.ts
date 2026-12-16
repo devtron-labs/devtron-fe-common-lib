@@ -405,4 +405,9 @@ export interface GroupedFilterSelectPickerProps<T extends string | number = stri
 > {
     isFilterApplied?: boolean
     filterSelectPickerPropsMap: Record<T, GroupedFilterSelectPickerMapValue>
+    /**
+     * Text on the trigger button
+     * @default 'Filter'
+     */
+    triggerLabel?: string
 }

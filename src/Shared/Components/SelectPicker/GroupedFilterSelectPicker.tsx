@@ -30,6 +30,7 @@ export const GroupedFilterSelectPicker = <T extends string | number>({
     id,
     filterSelectPickerPropsMap,
     isFilterApplied,
+    triggerLabel = 'Filter',
     ...restProps
 }: GroupedFilterSelectPickerProps<T>) => {
     // STATES
@@ -115,11 +116,11 @@ export const GroupedFilterSelectPicker = <T extends string | number>({
                 className="grouped-filter-select-picker__button dc__transparent px-7 py-5 border__primary br-4 flex left dc__gap-6 bg__hover bg__secondary w-100"
             >
                 <Icon name={isFilterApplied ? 'ic-filter-applied' : 'ic-filter'} color="N700" />
-                <span className="fs-12 lh-20 fw-6 cn-9">Filter</span>
+                <span className="fs-12 lh-20 fw-6 cn-9">{triggerLabel}</span>
                 <kbd className="icon-dim-20 flex bg__primary border__primary br-2 shadow__key fs-12 lh-20 cn-7">f</kbd>
             </button>
         ),
-        [isFilterApplied],
+        [isFilterApplied, triggerLabel],
     )
 
     const renderContent = () => {
