@@ -125,6 +125,7 @@ import ICDiffUpdated from '@IconsV2/ic-diff-updated.svg?react'
 import ICDisconnect from '@IconsV2/ic-disconnect.svg?react'
 import ICDiscordFill from '@IconsV2/ic-discord-fill.svg?react'
 import ICDockerhub from '@IconsV2/ic-dockerhub.svg?react'
+import ICDot from '@IconsV2/ic-dot.svg?react'
 import ICDotCircle from '@IconsV2/ic-dot-circle.svg?react'
 import ICDownload from '@IconsV2/ic-download.svg?react'
 import ICEcr from '@IconsV2/ic-ecr.svg?react'
@@ -471,6 +472,7 @@ export const iconMap = {
     'ic-discord-fill': ICDiscordFill,
     'ic-dockerhub': ICDockerhub,
     'ic-dot-circle': ICDotCircle,
+    'ic-dot': ICDot,
     'ic-download': ICDownload,
     'ic-ecr': ICEcr,
     'ic-edit-lines': ICEditLines,
