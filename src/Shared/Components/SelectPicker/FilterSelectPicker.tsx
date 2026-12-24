@@ -110,6 +110,7 @@ const FilterSelectPicker = ({
         }
     }, [handleApplyClick, isMenuOpen])
 
+    // Applies the picked options first, so the page already shows what the action works with
     const handleSecondaryFooterActionClick = () => {
         const optionsToApply = selectedOptions
         handleApplyFilter(optionsToApply)
