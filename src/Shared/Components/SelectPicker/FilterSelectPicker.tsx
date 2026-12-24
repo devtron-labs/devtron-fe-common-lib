@@ -21,8 +21,10 @@ import ICFilterApplied from '@Icons/ic-filter-applied.svg?react'
 import { IS_PLATFORM_MAC_OS } from '@Common/Constants'
 import { useRegisterShortcut, UseRegisterShortcutProvider } from '@Common/Hooks'
 import { SupportedKeyboardKeysType } from '@Common/Hooks/UseRegisterShortcut/types'
+import { ComponentSizeType } from '@Shared/constants'
 
-import { ButtonProps, ButtonVariantType, useTriggerAutoClickTimestamp } from '../Button'
+import { Button, ButtonProps, ButtonVariantType, useTriggerAutoClickTimestamp } from '../Button'
+import { SelectPickerMenuListFooter } from './common'
 import SelectPicker from './SelectPicker.component'
 import { FilterSelectPickerProps, SelectPickerOptionType, SelectPickerProps } from './type'
 
@@ -35,6 +37,7 @@ const FilterSelectPicker = ({
     menuIsOpen = false,
     onMenuClose,
     isUserIdentifier,
+    secondaryFooterAction,
     ...props
 }: FilterSelectPickerProps) => {
     const selectRef = useRef<SelectPickerProps<string | number, true>['selectRef']['current']>(null)
@@ -107,6 +110,57 @@ const FilterSelectPicker = ({
         }
     }, [handleApplyClick, isMenuOpen])
 
+    // Applies the picked options first, so the page already shows what the action works with
+    const handleSecondaryFooterActionClick = () => {
+        const optionsToApply = selectedOptions
+        handleApplyFilter(optionsToApply)
+        closeMenu()
+        secondaryFooterAction.onClick(optionsToApply)
+    }
+
+    const applyFooterConfig: SelectPickerProps<string | number, true>['menuListFooterConfig'] = {
+        type: 'button',
+        buttonProps: {
+            text: 'Apply',
+            dataTestId: 'filter-select-picker-apply',
+            onClick: handleApplyClick,
+            showTooltip: true,
+            tooltipProps: {
+                shortcutKeyCombo: {
+                    text: 'Apply filter',
+                    combo: APPLY_FILTER_SHORTCUT_KEYS,
+                },
+            },
+            triggerAutoClickTimestamp,
+            variant: ButtonVariantType.primary,
+        },
+    }
+
+    // The secondary action shows under Apply once an option is picked
+    const menuListFooterConfig: SelectPickerProps<string | number, true>['menuListFooterConfig'] =
+        secondaryFooterAction && selectedOptions.length
+            ? {
+                  type: 'customNode',
+                  value: (
+                      <>
+                          <SelectPickerMenuListFooter menuListFooterConfig={applyFooterConfig} />
+                          <div className="flex px-8 pb-8">
+                              <Button
+                                  dataTestId={secondaryFooterAction.dataTestId}
+                                  text={secondaryFooterAction.text}
+                                  variant={ButtonVariantType.text}
+                                  size={ComponentSizeType.small}
+                                  onClick={handleSecondaryFooterActionClick}
+                                  disabled={secondaryFooterAction.isDisabled}
+                                  showTooltip={!!secondaryFooterAction.tooltipContent}
+                                  tooltipProps={{ content: secondaryFooterAction.tooltipContent }}
+                              />
+                          </div>
+                      </>
+                  ),
+              }
+            : applyFooterConfig
+
     return (
         <div className="dc__mxw-250">
             <SelectPicker<string | number, true>
@@ -120,23 +174,7 @@ const FilterSelectPicker = ({
                 onMenuOpen={openMenu}
                 onMenuClose={handleMenuClose}
                 onChange={handleSelectOnChange}
-                menuListFooterConfig={{
-                    type: 'button',
-                    buttonProps: {
-                        text: 'Apply',
-                        dataTestId: 'filter-select-picker-apply',
-                        onClick: handleApplyClick,
-                        showTooltip: true,
-                        tooltipProps: {
-                            shortcutKeyCombo: {
-                                text: 'Apply filter',
-                                combo: APPLY_FILTER_SHORTCUT_KEYS,
-                            },
-                        },
-                        triggerAutoClickTimestamp,
-                        variant: ButtonVariantType.primary,
-                    },
-                }}
+                menuListFooterConfig={menuListFooterConfig}
                 controlShouldRenderValue={false}
                 showSelectedOptionsCount
                 isSearchable

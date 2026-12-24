@@ -364,6 +364,20 @@ export interface FilterSelectPickerProps
         > {
     appliedFilterOptions: SelectPickerOptionType[]
     handleApplyFilter: (filtersToApply: SelectPickerOptionType<number | string>[]) => void
+    /**
+     * An action under Apply, e.g. "Save selection as filter". Shown once an option is picked.
+     * On click, it applies the picked options like Apply, closes the menu and calls onClick with them.
+     */
+    secondaryFooterAction?: {
+        text: string
+        dataTestId: string
+        onClick: (selectedOptions: SelectPickerOptionType<number | string>[]) => void
+        isDisabled?: boolean
+        /**
+         * Shown on hover, e.g. why the action is disabled
+         */
+        tooltipContent?: string
+    }
 }
 
 export type SelectPickerTextAreaProps = Omit<
@@ -405,4 +419,9 @@ export interface GroupedFilterSelectPickerProps<T extends string | number = stri
 > {
     isFilterApplied?: boolean
     filterSelectPickerPropsMap: Record<T, GroupedFilterSelectPickerMapValue>
+    /**
+     * Text on the trigger button
+     * @default 'Filter'
+     */
+    triggerLabel?: string
 }
